@@ -1,0 +1,142 @@
+Electronics II   |   Reproducing the main study and additional checks
+
+For the figures and results, open Electronics2_Checked.pdf. Each run has the
+same name in the NodeSim, SPICE, CSV, Views and Original_netlists folders.
+The letters a, b, c, d, e and f follow the order of the simulation questions
+in the assignment. Question 1 in each part is the hand calculation.
+
+Open a circuit in a browser
+---------------------------
+1. Go to https://www.nodesimapp.com/simulator and select Load Circuit (.json).
+   Choose the JSON file under Simulation/Part_1/NodeSim or Part_2/NodeSim.
+   Use a fresh project or save any existing work first.
+2. Check the models. Use the standard 2N3904 and 2N3906 for Part 1.
+   For Part 2 only, go to Custom SPICE Models and upload Wilson_override.lib
+   from the Part_2/NodeSim folder. Select Parse & Load Models.
+   The tested site resolved the NPN symbols to its internal name 2N3904
+   even with QN selected. This one-line override assigns the required QN
+   parameters to that name. Check P2a first. Both outputs should read
+   6.07996 V at zero input. Remove the temporary override before Part 1.
+3. Under Simulation Settings select the analysis listed below. The JSON
+   by itself does not restore all run settings or custom models.
+   For a DC sweep, choose V1 (called V_V1 in the SPICE file).
+4. Select Run Simulation. Use Grapher. Stop the active playback to see all four periods.
+   Compare against the CSV in NodeSim_exports/Part_1 or Part_2.
+   For exact settings, sample counts and independent checks, see
+   Measurements/Run_index_and_replay_check.csv.
+
+Part 1   |   Report pages 2–9 and 18
+------------------------------
+P1a        DC operating point, both inputs grounded.
+P1b        Balanced drive, 50 µV peak per side with opposite polarities.
+P1c        Single-ended drive, 100 µV peak at Q1 with Q2 grounded.
+P1d        Same input as P1c, focused on OUT for the gain measurement.
+P1_ac      Extra AC check of differential gain, phase and input impedance.
+P1e        AC output impedance. The test branch uses VT, a 1 F DC block
+           and a 1 kΩ resistor. Zout = V(12) / [−I(VT)]. R6 stays connected.
+P1f_*      Clipping study. The suffix is the differential peak in µV.
+           Each source supplies half this peak. P1b is the 100 µV baseline.
+           P1f_163 and P1f_164 bracket the first forward bias of Q7's
+           collector-base junction.
+
+Use transient analysis for P1b, P1c, P1d and P1f. Use 10 kHz, stop at 400 µs,
+start at zero, and set both the time step and maximum step to 0.2 µs.
+Measurements use the last two periods, 200–400 µs. All AC runs in both
+parts use a logarithmic sweep from 1 Hz to 1 MHz with 100 points per decade.
+
+Node 3 is INP, 4 is INN, 5 is the first emitter pair, 6 and 7 are the Q1
+and Q2 collectors, 8 is the second emitter pair, 9 is the Q5 collector and
+Q7 base, 10 is the Q7 emitter, 11 is the Q7 collector and Q8 base, 12 is
+OUT, and 13 is the current mirror reference.
+
+Part 2   |   Report pages 10–16 and 19
+--------------------------------
+The nominal design uses R1 = R2 = 6 kΩ, R3 = R4 = 120 Ω and R5 = 5.3 kΩ.
+These are RC1, RC2, the two RE resistors and Rref, respectively.
+All five transistors use IS = 2E−15 A, BF = 200 and VAF = 100 V.
+
+P2a         DC operating point at zero input.
+P2b_diff    AC sweep, 0.5 V on each side with the second source reversed.
+P2b_cm      AC sweep, both sources in phase at 1 V.
+P2c_RE      DC sweep of V1 from −0.8 to +0.8 V in 0.5 mV steps, V2 = 0.
+P2c_short   Repeat the same sweep with both emitter resistors shorted.
+P2d_op      DC operating point with RE restored and RC2 raised to 6.6 kΩ.
+P2d_offset  Sweep V1 from −30 to +30 mV in 0.05 mV steps. Two 1 mΩ
+            resistors reference the floating source to ground. The common
+            mode stayed within 4.7 nV of zero. Use the input node voltages
+            for this measurement, as the source also drives these resistors.
+P2e         Restore RC2 to 6 kΩ. Sweep both bases together from −2 to +2 V
+            in 5 mV steps. The trace at P is a voltage. Read the tail
+            current in amperes from the CSV column "I through VSEN".
+
+For P2a through P2d nodes 3 and 4 are the inputs and 5 and 6 are Vo1 and
+Vo2. For P2e the shared input is node 3, outputs are nodes 4 and 5, and
+node 7 is P. The sign conventions are Vid = Vi1 − Vi2 and Vod = Vo2 − Vo1.
+Use Vo1 alone for both the numerator and denominator of CMRR1.
+
+Data and independent checks
+---------------------------
+NodeSim_exports holds the original CSV and text netlist files.
+The 24 principal simulations use the JSON files in Part_1/NodeSim and
+Part_2/NodeSim. Circuit_layouts contains schematic-only display copies
+with the meters hidden and components relocated. Node numbers can change
+on moving symbols. Measurements/Layout_checks.csv gives the mapping and
+the checks performed on the exported connections. The node references
+above always apply to the principal files. For the correct waveforms,
+load the original JSON with its probes. The DC sources set to 0 V in
+sweep drawings show the baseline value before the sweep.
+
+Images/Circuits contains 25 circuit-only images cropped from NodeSim.
+Images/NodeSim_plots contains 25 plots captured directly from the Grapher.
+The PNG button timed out on both transient and AC plots. The frames
+were captured from the live plots and saved as PNGs. For numerical
+readouts use the CSV files. The site's rounding can show just 9.09 V
+on all ticks for a waveform spanning a few millivolts.
+Images/Calculated_plots contains 13 high-resolution figures drawn in the
+Grapher style from the unrounded CSV data. Use these for high precision
+and for quantities that involve division, subtraction, or derivatives.
+
+Some graph names need interpretation.
+- P1_ac is the original collector AC view. P1_gain is the direct voltage
+  gain display with unit differential AC input and the OUT probe.
+- P1e in NodeSim_plots shows Vout under the AC test excitation. To read
+  impedance in ohms use Calculated_plots/P1e_Zout.png.
+- P2e in NodeSim_plots shows voltage at P. For the requested tail current
+  use Calculated_plots/P2e_tail.png or Measurements/P2e_IEE.csv.
+- P2b_diff is a small-signal analysis. Values of 0.5 V per input are
+  phasor normalizations. They are not a 1 V peak transient drive.
+
+Additional_checks contains the five supplementary browser configurations.
+Use the same 400 µs transient settings for P1f_300_InputPair, P1f_300_Q7
+and P1f_300_Q8. They only change the probes in the 300 µV case. Their
+CSV files match the P1f_300 output. Use the main AC settings for P1_gain.
+For P2a_trim, load the Part 2 model and select operating point. This
+separate test adjusts Rref to 5253.77 ohms. P2b_diff_trim and P2b_cm_trim
+are ngspice-only checks of the gain and resistance for this design.
+All main Part 2 results use Rref = 5300 ohms. The extra CSV files and
+browser operating point screenshots are in Additional_data. The CSV
+contains every row, including any below the visible part of the DC table.
+
+Validation
+----------
+Report page 17 compares nodal calculations with the simulator. The nodal
+calculation uses the linearized transistor parameters at the DC solution.
+Measurements/Electrical_checks.csv includes the KCL residuals and a DC
+finite-difference gain check. Measurements/Convergence.csv reports the
+effect of tighter tolerances and smaller steps. Both the browser and the
+local replay use ngspice. These tests support the numerical results for
+the stated models. They cannot establish agreement with a physical board
+or a different vendor's transistor models. The device tables include
+internal transistor currents and small-signal parameters from ngspice 44.2.
+
+For optional local verification, use Simulation/Part_1/SPICE or Part_2/SPICE.
+The site's original CIR exports write a default transient command and leave
+out the Part 2 override. The SPICE copies restore the analysis settings and
+use the explicit model QN for Part 2. They are self-contained ngspice files.
+For example, from the Part_2/SPICE folder run the following command.
+
+    ngspice -b -r result.raw P2a.cir
+
+The extra P2d_exact_zero_cm.cir uses two controlled sources to force exactly
+zero common mode. This independent ngspice check is separate from the 24
+browser runs. It gives the same +13.798 mV crossing to the precision shown.

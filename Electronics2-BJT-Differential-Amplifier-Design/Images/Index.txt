@@ -1,0 +1,35 @@
+Electronics II   |   Where to find each figure
+
+Circuits contains 25 cropped NodeSim circuit images, one for each original
+configuration and one for the optional bias adjustment. Some pictures are
+the same because the only change was the probe placement or analysis type.
+NodeSim_plots contains 25 direct captures of the website graphs.
+Calculated_plots contains 13 graphs made from the CSV values in the visual
+style of the website. They include the requested calculations and labels
+with additional precision. Each PNG is named for its part and question.
+
+Report pages   Question         Files to open
+2–3            Part 1  1a–c     Circuits/P1b, P1a
+4              Part 1  2a       P1a, Measurements/P1a_devices.csv
+5              Part 1  2b–c     P1b_collectors, P1c_collectors, P1bc_comparison
+6              Part 1  2d       P1d, P1_gain, P1_ac (calculated plots)
+7              Part 1  2e       P1e, P1e_Zout
+8–9, 18        Part 1  2f       P1f_160, P1f_300, P1f_1000, P1f_300_InputPair,
+                                P1f_300_Q7, P1f_300_Q8, P1f_onset, P1f_stages
+10–11          Part 2  1a–b     Circuits/P2a, P2b_diff
+12             Part 2  2a       P2a, P2a_trim
+13, 19         Part 2  2b       P2b_diff, P2b_cm, P2b_gain
+14             Part 2  2c       P2c_RE, P2c_short, P2c_linear_range
+15             Part 2  2d       P2d_op, P2d_offset, P2d_exact_zero_cm.cir
+16             Part 2  2e       P2e, P2e_tail
+17             Checks           Measurements/Electrical_checks.csv, Convergence.csv
+
+Read the slope and tail current from Calculated_plots. The website graph
+called P2e measures the node voltage P. IEE comes from I through VSEN in
+the exported data. For Part 1 output impedance use P1e_Zout. P1e in the
+website graph folder shows the test voltage response.
+
+The P1f suffix gives differential peak amplitude in microvolts. The 100 µV
+baseline is P1b. P1_gain uses unit AC differential voltage for a direct
+gain reading. P1_ac is the original collector view. For the two main
+circuit illustrations start with Circuits/P1b and Circuits/P2b_diff.

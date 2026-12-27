@@ -1,0 +1,24 @@
+* P2e | NodeSim topology with the run settings restored
+V_VCC 1 0 DC 12
+V_VEE 2 0 DC -12
+V_V1 3 0 DC 0
+R_R1 1 4 6k
+R_R2 1 5 6k
+R_R3 6 7 120
+R_R4 9 7 120
+R_R5 0 10 5.3k
+Q_Q1 4 3 6 QN
+Q_Q2 5 3 9 QN
+Q_Q3 8 10 11 QN
+Q_Q4 11 11 2 QN
+Q_Q5 10 11 2 QN
+V_VSEN 7 8 DC 0
+
+* Models
+.MODEL QN NPN (IS=2E-15 BF=200 VAF=100)
+
+.options GMIN=1e-10 RELTOL=1e-3 ABSTOL=1e-9 VNTOL=1e-4 ITL1=500 ITL2=500 ITL4=200
+
+.save all
+.dc V_V1 -2 2 0.005
+.end

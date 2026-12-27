@@ -1,0 +1,46 @@
+* P1f_700 | NodeSim topology with the run settings restored
+V_VCC 1 0 DC 15
+V_VEE 2 0 DC -15
+V_V1 3 0 AC 0.00035000 SIN(0 0.00035000 10.000k)
+V_V2 0 4 AC 0.00035000 SIN(0 0.00035000 10.000k)
+Q_Q1 6 3 5 2N3904
+Q_Q2 7 4 5 2N3904
+R_R1 1 6 20k
+R_R2 1 7 20k
+Q_Q4 1 6 8 2N3904
+Q_Q5 9 7 8 2N3904
+R_R3 1 9 3k
+Q_Q7 11 9 10 2N3906
+R_R4 1 10 2.3k
+R_R5 11 2 15.7k
+Q_Q8 1 11 12 2N3904
+R_R6 12 2 3k
+R_RB 0 13 28.6k
+Q_Q9 13 13 2 2N3904
+Q_Q3 5 13 2 2N3904
+Q_Q6A 8 13 2 2N3904
+Q_Q6B 8 13 2 2N3904
+Q_Q6C 8 13 2 2N3904
+Q_Q6D 8 13 2 2N3904
+
+* Models
+.model 2N3904 NPN (IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 IKF=66.78m XTB=1.5 BR=0.7371 NC=2 RC=1 CJC=3.638p MJC=0.3085 VJC=0.75 FC=0.5 CJE=4.493p MJE=0.2593 VJE=0.75 TR=239.5n TF=301.2p ITF=0.4 VTF=4 XTF=2 RB=10)
+.model 2N3906 PNP (IS=1.41f XTI=3 EG=1.11 VAF=18.7 BF=180.7 NE=1.5 IKF=80m XTB=1.5 BR=4.977 NC=2 RC=2.5 CJC=9.728p MJC=0.5776 VJC=0.75 FC=0.5 CJE=8.063p MJE=0.3677 VJE=0.75 TR=33.42n TF=179.3p ITF=0.4 VTF=4 XTF=6 RB=10)
+
+.options GMIN=1e-10 RELTOL=1e-3 ABSTOL=1e-9 VNTOL=1e-4 ITL1=500 ITL2=500 ITL4=200
+
+.save all
+.save @q_q1[ic] @q_q1[ib] @q_q1[gm] @q_q1[gpi] @q_q1[go]
+.save @q_q2[ic] @q_q2[ib] @q_q2[gm] @q_q2[gpi] @q_q2[go]
+.save @q_q4[ic] @q_q4[ib] @q_q4[gm] @q_q4[gpi] @q_q4[go]
+.save @q_q5[ic] @q_q5[ib] @q_q5[gm] @q_q5[gpi] @q_q5[go]
+.save @q_q7[ic] @q_q7[ib] @q_q7[gm] @q_q7[gpi] @q_q7[go]
+.save @q_q8[ic] @q_q8[ib] @q_q8[gm] @q_q8[gpi] @q_q8[go]
+.save @q_q9[ic] @q_q9[ib] @q_q9[gm] @q_q9[gpi] @q_q9[go]
+.save @q_q3[ic] @q_q3[ib] @q_q3[gm] @q_q3[gpi] @q_q3[go]
+.save @q_q6a[ic] @q_q6a[ib] @q_q6a[gm] @q_q6a[gpi] @q_q6a[go]
+.save @q_q6b[ic] @q_q6b[ib] @q_q6b[gm] @q_q6b[gpi] @q_q6b[go]
+.save @q_q6c[ic] @q_q6c[ib] @q_q6c[gm] @q_q6c[gpi] @q_q6c[go]
+.save @q_q6d[ic] @q_q6d[ib] @q_q6d[gm] @q_q6d[gpi] @q_q6d[go]
+.tran 0.2u 400u 0 0.2u
+.end
