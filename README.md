@@ -1,6 +1,6 @@
 # Electronics and Digital Systems Diaries
 
-Here are the courses and projects I worked on in electronics and digital design. Each folder has its own README.
+Each folder has its own README.
 
 - **[Arduino Pong with Mixed Input Controls](./Arduino-Pong-with-Mixed-Input-Controls/)**  
   I built a two-player Pong game on an Arduino with a small OLED screen.  
