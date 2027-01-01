@@ -29,4 +29,4 @@ Each folder has its own README.
 - **[The Hardware of a Quantum Computer](./The_Hardware_of_a_Quantum_Computer%20_Course_Report.pdf)**  
   I audited this course at The School of Quantum during the summer of 2026.  
   I was curious about what a quantum computer actually looks like at the hardware level. I learned how different types of qubits are built, controlled, and   measured, and what makes it so difficult to build larger quantum processors.  
-  I put together a [report](./The_Hardware_of_a_Quantum_Computer _Course_Report.pdf) covering what I learned across all six modules.
+  I put together a [report](./The_Hardware_of_a_Quantum_Computer_Course_Report.pdf) covering what I learned across all six modules.
